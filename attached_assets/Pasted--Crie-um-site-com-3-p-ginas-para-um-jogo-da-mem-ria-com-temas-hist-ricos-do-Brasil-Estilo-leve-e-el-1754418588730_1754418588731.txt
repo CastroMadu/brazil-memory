@@ -1,0 +1,88 @@
+ Crie um site com 3 páginas para um jogo da memória com temas históricos do Brasil. Estilo leve e elegante, com cores branco e tons de bege.
+
+📄 1. Página Inicial (index.html)
+Campo para o jogador digitar seu nome.
+
+Menu suspenso no canto superior direito para selecionar idioma: Português, Inglês, Espanhol.
+
+Botão “Avançar” leva à página de seleção de temas.
+
+Armazene nome e idioma no localStorage.
+
+🗂️ 2. Página de Seleção de Tema (temas.html)
+Mostra 10 cards ou botões representando os seguintes temas históricos:
+
+Inconfidência Mineira
+
+Guerra de Canudos
+
+Diretas Já
+
+Independência do Brasil
+
+Período Joanino
+
+Ditadura Militar
+
+Era Vargas
+
+Revolta da Vacina
+
+Ciclo do Ouro
+
+Brasil Colônia / Escravidão
+
+Quando um tema for concluído:
+
+O card muda de cor (leve variação de bege).
+
+Um risquinho verde discreto aparece no canto do card indicando que o tema já foi jogado.
+
+Clique em qualquer tema leva à terceira página com as cartas daquele tema.
+
+🎮 3. Página do Jogo (jogo.html)
+Exibe as cartas embaralhadas do tema selecionado.
+
+Ao clicar, a carta vira. Se formar par, fica virada.
+
+Temporizador visível no topo da tela.
+
+Avaliação por tempo ao final:
+
+⏱️ < 1 min → ⭐⭐⭐
+
+⏱️ 1 a 2 min → ⭐⭐
+
+⏱️ > 2 min → ⭐
+
+Após terminar:
+
+Mostrar tela de parabéns com estrelas conquistadas.
+
+Salvar progresso (tema concluído + estrelas) no localStorage.
+
+Botão “Voltar aos Temas” retorna à temas.html.
+
+🎨 Estilo Visual
+Paleta de cores: fundo branco, detalhes e botões em tons de bege claro, areia, creme, marfim.
+
+Tipografia clara e legível, layout centralizado e responsivo.
+
+Feedback visual agradável (ex: carta virando com transição suave, risquinho verde animado, etc).
+
+📦 Estrutura sugerida de arquivos
+plaintext
+Copiar
+Editar
+/ (raiz)
+├── index.html
+├── temas.html
+├── jogo.html
+├── css/
+│   └── style.css
+├── js/
+│   ├── main.js      (lógica de nome, idioma, navegação)
+│   ├── temas.js     (seleção de temas e progresso)
+│   └── jogo.js      (lógica do jogo da memória, timer, estrelas)
+├── assets/
+│   └── imagens/     (cartas dos pares, ícones, etc.)
