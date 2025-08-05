@@ -60,7 +60,7 @@ export default function Game() {
         
         if (isMatch) {
           const card1 = shuffledCards.find(c => c.id === card1Id);
-          const newMatchedPairs = new Set([...prevState.matchedPairs, card1?.pairId]);
+          const newMatchedPairs = new Set(Array.from(prevState.matchedPairs).concat(card1?.pairId));
           const isGameComplete = newMatchedPairs.size >= shuffledCards.length / 2;
           
           const newState = {

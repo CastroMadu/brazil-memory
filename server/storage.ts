@@ -1,37 +1,46 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type PlayerData, type GameProgress } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
 // you might need
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getPlayerData(id: string): Promise<PlayerData | undefined>;
+  savePlayerData(data: PlayerData): Promise<PlayerData>;
+  updateProgress(playerId: string, themeId: string, progress: Omit<GameProgress, 'themeId'>): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  private players: Map<string, PlayerData>;
 
   constructor() {
-    this.users = new Map();
+    this.players = new Map();
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getPlayerData(id: string): Promise<PlayerData | undefined> {
+    return this.players.get(id);
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
+  async savePlayerData(data: PlayerData): Promise<PlayerData> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    this.players.set(id, data);
+    return data;
+  }
+
+  async updateProgress(playerId: string, themeId: string, progress: Omit<GameProgress, 'themeId'>): Promise<void> {
+    const playerData = this.players.get(playerId);
+    if (!playerData) return;
+
+    const existingProgressIndex = playerData.progress.findIndex(p => p.themeId === themeId);
+    const newProgress: GameProgress = { themeId, ...progress };
+
+    if (existingProgressIndex >= 0) {
+      playerData.progress[existingProgressIndex] = newProgress;
+    } else {
+      playerData.progress.push(newProgress);
+    }
+
+    this.players.set(playerId, playerData);
   }
 }
 
