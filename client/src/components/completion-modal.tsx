@@ -1,4 +1,4 @@
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { getTranslation, Language } from "@/lib/translations";
 import { formatTime } from "@/lib/game-logic";
@@ -37,6 +37,11 @@ export function CompletionModal({
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md p-8 text-center bg-white rounded-2xl">
+        <DialogHeader className="sr-only">
+          <DialogTitle>{getTranslation(language, "congratulations")}</DialogTitle>
+          <DialogDescription>{getTranslation(language, "completedSuccessfully")}</DialogDescription>
+        </DialogHeader>
+        
         <div className="w-20 h-20 bg-gradient-to-br from-yellow-500 to-amber-600 rounded-full mx-auto mb-6 flex items-center justify-center">
           <Trophy className="w-8 h-8 text-white" />
         </div>

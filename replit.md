@@ -1,6 +1,13 @@
 # Overview
 
-This is a historical memory game web application focused on Brazilian history. The game presents users with 10 different historical themes from Brazil's past, allowing them to play memory card games for each theme. Players can match pairs of cards related to specific historical periods, with progress tracking, star ratings based on completion time, and multi-language support (Portuguese, English, Spanish).
+This is a historical memory game web application focused on Brazilian history. The game presents users with 10 different historical themes from Brazil's past, allowing them to play memory card games for each theme. Players can match pairs of cards with educational historical content - one card shows a historical element and its pair shows the corresponding definition or context. The game features progress tracking, star ratings based on completion time, and multi-language support (Portuguese, English, Spanish).
+
+## Recent Updates (January 2025)
+
+- **Educational Content Enhancement**: Updated all 10 themes with historically accurate content featuring 8 pairs (16 cards) per theme
+- **Card Design Improvement**: Implemented unified visual identity with custom logo on card backs featuring "MEMÓRIA HISTÓRICA" branding
+- **Text-Based Learning**: Replaced placeholder images with educational text content matching historical elements with their definitions
+- **Accessibility Fixes**: Resolved dialog component accessibility warnings for screen readers
 
 # User Preferences
 

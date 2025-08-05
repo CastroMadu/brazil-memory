@@ -23,8 +23,10 @@ export const themeSchema = z.object({
   cards: z.array(z.object({
     id: z.string(),
     pairId: z.string(),
-    imageUrl: z.string(),
+    imageUrl: z.string().optional(),
     altKey: z.string(),
+    content: z.string(),
+    contentType: z.enum(["text", "image"]),
   })),
 });
 

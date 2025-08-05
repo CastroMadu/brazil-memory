@@ -215,6 +215,8 @@ export default function Game() {
               pairId={card.pairId}
               imageUrl={card.imageUrl}
               altText={card.altKey}
+              content={card.content}
+              contentType={card.contentType}
               isFlipped={isCardFlipped(card.id)}
               isMatched={isCardMatched(card.id)}
               onCardClick={handleCardClick}

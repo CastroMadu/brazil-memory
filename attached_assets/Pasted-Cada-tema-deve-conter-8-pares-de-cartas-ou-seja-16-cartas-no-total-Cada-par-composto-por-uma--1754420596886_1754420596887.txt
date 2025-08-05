@@ -1,0 +1,187 @@
+Cada tema deve conter 8 pares de cartas (ou seja, 16 cartas no total).
+
+Cada par é composto por uma carta com imagem e/ou texto representando um elemento histórico e outra com a definição, explicação ou contexto correspondente.
+
+As informações devem ser fidedignas e educativas, mas resumidas (máximo 1 frase por lado da carta).
+
+Utilize as informações abaixo para os respectivos temas, ajustando para caber exatamente 8 pares por tema.
+
+1. Inconfidência Mineira
+
+Tiradentes → Mártir da Inconfidência
+
+Mapa de Minas Gerais colonial → Capitania de Minas
+
+Ouro sendo carregado → Cobrança do Quinto
+
+Documento da conspiração → Ideais Iluministas
+
+Forca → Execução de Tiradentes
+
+Cruz com fitas → Símbolo da causa
+
+Igreja barroca → Religião e arte no movimento
+
+Cadeia → Prisão dos inconfidentes
+
+2. Guerra de Canudos
+
+Antônio Conselheiro → Líder messiânico
+
+Ruínas da vila → Destruição de Canudos
+
+Exército marchando → Repressão violenta
+
+Povo humilde → Sertanejos
+
+Gravura do conflito → Guerra sangrenta
+
+Jornal da época → Visão distorcida da mídia
+
+Igreja de Canudos → Centro espiritual da comunidade
+
+Armas antigas → Enfrentamento desigual
+
+3. Diretas Já
+
+Multidão com faixas → Protesto popular
+
+Cartaz “Quero Votar para Presidente” → Luta por democracia
+
+Tanques nas ruas → Repressão militar
+
+Lula e Tancredo → Lideranças políticas
+
+Adesivo “1984” → Ano da mobilização
+
+Microfone em praça pública → Comício das Diretas
+
+Crianças com cartazes → Participação popular
+
+Jornal com manchete → Cobertura histórica
+
+4. Independência do Brasil
+
+Grito do Ipiranga → “Independência ou Morte”
+
+Dom Pedro I a cavalo → Líder da ruptura
+
+Carta da Coroa → Pressões de Portugal
+
+Bandeira do Império → Nova nação
+
+Tropas portuguesas → Conflito armado
+
+Estátua do Ipiranga → Marco simbólico
+
+Povo assistindo → Apoio popular
+
+Rio Ipiranga → Local histórico
+
+5. Período Joanino
+
+Navios chegando → Chegada da Corte
+
+D. João VI → Monarca no Brasil
+
+Imprensa Régia → Fim da censura
+
+Abertura dos portos → Comércio liberado
+
+Biblioteca Real → Cultura europeia
+
+Fundação do Banco do Brasil → Estrutura financeira
+
+Palácio Real → Sede do poder
+
+Criação da Escola de Belas Artes → Estímulo à arte
+
+6. Ditadura Militar
+
+Soldados nas ruas → Golpe de 1964
+
+Jornal com tarja preta → Censura
+
+Estudantes protestando → Resistência
+
+AI-5 → Repressão máxima
+
+Cartaz “Anistia Já” → Campanha pelo perdão
+
+Exílio de artistas → Fuga intelectual
+
+Título de jornal “Milagre Econômico” → Crescimento forçado
+
+Tortura → Violação de direitos
+
+7. Era Vargas
+
+Getúlio discursando → Populismo
+
+Leis Trabalhistas → Consolidação da CLT
+
+Cartaz do Estado Novo → Propaganda autoritária
+
+Revolução de 1930 → Chegada ao poder
+
+Trabalhadores com carteira → Direitos sociais
+
+Getúlio com povo → Culto à personalidade
+
+Microfone da Hora do Brasil → Controle da mídia
+
+Carta testamento → Fim trágico
+
+8. Revolta da Vacina
+
+População revoltada → Resistência à obrigatoriedade
+
+Oswaldo Cruz → Líder da campanha
+
+Cartaz de vacinação → Propaganda estatal
+
+Foto do Rio antigo → Reformas urbanas
+
+Jornal de época → Desinformação
+
+Militares nas ruas → Repressão
+
+Agulha hipodérmica → Medo popular
+
+Seringa → Vacinação forçada
+
+9. Ciclo do Ouro
+
+Garimpeiros → Busca por riquezas
+
+Igreja barroca → Arte financiada pelo ouro
+
+Tropeiros → Comércio interior
+
+Casa de fundição → Fiscalização do ouro
+
+Escravizados na mineração → Trabalho forçado
+
+Caminhos coloniais → Rota do ouro
+
+Pó de ouro → Moeda de troca
+
+Vila Rica → Centro da exploração
+
+10. Brasil Colônia / Escravidão
+
+Navio negreiro → Tráfico de escravizados
+
+Senzala → Moradia precária
+
+Quilombo dos Palmares → Resistência negra
+
+Senhor de engenho → Domínio colonial
+
+Culturas africanas → Herança cultural
+
+Chibatadas → Castigos físicos
+
+Capoeira → Luta e dança
+
+Carta de alforria → Liberdade conquistada
