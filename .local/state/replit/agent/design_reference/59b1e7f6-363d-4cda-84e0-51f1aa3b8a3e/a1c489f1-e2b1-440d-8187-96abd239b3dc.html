@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memória Histórica do Brasil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'cream': '#FDF5E6',
+                        'beige': '#F5F5DC',
+                        'sand': '#F8F4E6',
+                        'ivory': '#FFFFF0',
+                        'warm-gold': '#DAA520',
+                        'soft-green': '#90EE90',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'flip': 'flip 0.6s ease-in-out',
+                        'pulse-gentle': 'pulseGentle 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        flip: {
+                            '0%': { transform: 'rotateY(0)' },
+                            '50%': { transform: 'rotateY(90deg)' },
+                            '100%': { transform: 'rotateY(0)' }
+                        },
+                        pulseGentle: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-white text-gray-800 min-h-screen">
+    <!-- @COMPONENT: LanguageSelector -->
+    <div class="fixed top-4 right-4 z-50">
+        <div class="relative">
+            <select id="languageSelector" class="bg-cream border border-beige rounded-lg px-4 py-2 text-sm font-medium shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer">
+                <option value="pt">🇧🇷 Português</option>
+                <option value="en">🇺🇸 English</option>
+                <option value="es">🇪🇸 Español</option>
+            </select>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: LanguageSelector -->
+
+    <!-- @COMPONENT: HomePage [playerName, language] -->
+    <div id="homePage" class="min-h-screen flex items-center justify-center p-6 animate-fade-in">
+        <div class="max-w-md w-full">
+            <!-- Logo/Header -->
+            <div class="text-center mb-8">
+                <div class="w-24 h-24 bg-gradient-to-br from-warm-gold to-yellow-600 rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
+                    <i class="fas fa-landmark text-white text-3xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Memória Histórica</h1>
+                <p class="text-gray-600 font-medium">do Brasil</p>
+            </div>
+
+            <!-- Player Name Input -->
+            <div class="bg-cream rounded-2xl p-8 shadow-lg border border-beige">
+                <div class="mb-6">
+                    <label for="playerName" class="block text-sm font-semibold text-gray-700 mb-2">
+                        <i class="fas fa-user mr-2 text-warm-gold"></i>
+                        Como você se chama?
+                    </label>
+                    <input 
+                        type="text" 
+                        id="playerName" 
+                        data-bind="player.name"
+                        class="w-full px-4 py-3 border border-beige rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-warm-gold focus:border-transparent transition-all duration-200 text-gray-800 placeholder-gray-400"
+                        placeholder="Digite seu nome aqui"
+                        data-mock="true"
+                    >
+                </div>
+
+                <button 
+                    id="startGameBtn" 
+                    data-event="click:navigateToThemes"
+                    class="w-full bg-warm-gold hover:bg-yellow-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                    disabled
+                >
+                    <i class="fas fa-arrow-right mr-2"></i>
+                    Começar Aventura
+                </button>
+            </div>
+
+            <!-- Welcome Message -->
+            <div class="text-center mt-6 opacity-75">
+                <p class="text-sm text-gray-600">
+                    Explore a rica história do Brasil através de jogos de memória divertidos!
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: HomePage -->
+
+    <!-- @COMPONENT: ThemesPage [themes, completedThemes] -->
+    <div id="themesPage" class="min-h-screen p-6 hidden">
+        <div class="max-w-6xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">Escolha um Tema</h1>
+                <p class="text-gray-600">
+                    Olá, <span id="playerNameDisplay" data-bind="player.name" class="font-semibold text-warm-gold">João</span>! 
+                    Selecione um período histórico para começar
+                </p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mb-8">
+                <div class="bg-gray-200 rounded-full h-3 mx-auto max-w-md">
+                    <div id="progressBar" class="bg-gradient-to-r from-warm-gold to-yellow-500 h-3 rounded-full transition-all duration-500" style="width: 30%" data-bind="progress.percentage"></div>
+                </div>
+                <p class="text-center text-sm text-gray-600 mt-2">
+                    <span id="completedCount" data-bind="progress.completed">3</span> de 10 temas concluídos
+                </p>
+            </div>
+
+            <!-- Themes Grid -->
+            <!-- @MAP: themes.map(theme => ( -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+                <!-- Theme Card: Inconfidência Mineira -->
+                <div class="theme-card bg-cream hover:bg-beige border border-beige rounded-2xl p-6 cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg relative completed" data-theme="inconfidencia" data-event="click:selectTheme">
+                    <div class="absolute top-3 right-3 text-soft-green opacity-0 completed-check">
+                        <i class="fas fa-check-circle text-lg"></i>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-yellow-600 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-mountain text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 text-center mb-2">Inconfidência Mineira</h3>
+                    <p class="text-sm text-gray-600 text-center">1789</p>
+                    <div class="stars mt-3 text-center" data-stars="3">
+                        <i class="fas fa-star text-warm-gold"></i>
+                        <i class="fas fa-star text-warm-gold"></i>
+                        <i class="fas fa-star text-warm-gold"></i>
+                    </div>
+                </div>
+
+                <!-- Theme Card: Guerra de Canudos -->
+                <div class="theme-card bg-cream hover:bg-beige border border-beige rounded-2xl p-6 cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg relative completed" data-theme="canudos" data-event="click:selectTheme">
+                    <div class="absolute top-3 right-3 text-soft-green opacity-0 completed-check">
+                        <i class="fas fa-check-circle text-lg"></i>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-600 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-sword text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 text-center mb-2">Guerra de Canudos</h3>
+                    <p class="text-sm text-gray-600 text-center">1896-1897</p>
+                    <div class="stars mt-3 text-center" data-stars="2">
+                        <i class="fas fa-star text-warm-gold"></i>
+                        <i class="fas fa-star text-warm-gold"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                    </div>
+                </div>
+
+                <!-- Theme Card: Diretas Já -->
+                <div class="theme-card bg-cream hover:bg-beige border border-beige rounded-2xl p-6 cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg relative completed" data-theme="diretas" data-event="click:selectTheme">
+                    <div class="absolute top-3 right-3 text-soft-green opacity-0 completed-check">
+                        <i class="fas fa-check-circle text-lg"></i>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-vote-yea text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 text-center mb-2">Diretas Já</h3>
+                    <p class="text-sm text-gray-600 text-center">1983-1984</p>
+                    <div class="stars mt-3 text-center" data-stars="1">
+                        <i class="fas fa-star text-warm-gold"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                    </div>
+                </div>
+
+                <!-- Theme Card: Independência do Brasil -->
+                <div class="theme-card bg-cream hover:bg-beige border border-beige rounded-2xl p-6 cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg relative" data-theme="independencia" data-event="click:selectTheme">
+                    <div class="absolute top-3 right-3 text-soft-green opacity-0 completed-check">
+                        <i class="fas fa-check-circle text-lg"></i>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-flag text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 text-center mb-2">Independência do Brasil</h3>
+                    <p class="text-sm text-gray-600 text-center">1822</p>
+                    <div class="stars mt-3 text-center" data-stars="0">
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                    </div>
+                </div>
+
+                <!-- Theme Card: Período Joanino -->
+                <div class="theme-card bg-cream hover:bg-beige border border-beige rounded-2xl p-6 cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg relative" data-theme="joanino" data-event="click:selectTheme">
+                    <div class="absolute top-3 right-3 text-soft-green opacity-0 completed-check">
+                        <i class="fas fa-check-circle text-lg"></i>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-crown text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 text-center mb-2">Período Joanino</h3>
+                    <p class="text-sm text-gray-600 text-center">1808-1821</p>
+                    <div class="stars mt-3 text-center" data-stars="0">
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                    </div>
+                </div>
+
+                <!-- Theme Card: Ditadura Militar -->
+                <div class="theme-card bg-cream hover:bg-beige border border-beige rounded-2xl p-6 cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg relative" data-theme="ditadura" data-event="click:selectTheme">
+                    <div class="absolute top-3 right-3 text-soft-green opacity-0 completed-check">
+                        <i class="fas fa-check-circle text-lg"></i>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-gray-600 to-gray-800 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 text-center mb-2">Ditadura Militar</h3>
+                    <p class="text-sm text-gray-600 text-center">1964-1985</p>
+                    <div class="stars mt-3 text-center" data-stars="0">
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                    </div>
+                </div>
+
+                <!-- Theme Card: Era Vargas -->
+                <div class="theme-card bg-cream hover:bg-beige border border-beige rounded-2xl p-6 cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg relative" data-theme="vargas" data-event="click:selectTheme">
+                    <div class="absolute top-3 right-3 text-soft-green opacity-0 completed-check">
+                        <i class="fas fa-check-circle text-lg"></i>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-600 to-orange-600 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-industry text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 text-center mb-2">Era Vargas</h3>
+                    <p class="text-sm text-gray-600 text-center">1930-1945, 1951-1954</p>
+                    <div class="stars mt-3 text-center" data-stars="0">
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                    </div>
+                </div>
+
+                <!-- Theme Card: Revolta da Vacina -->
+                <div class="theme-card bg-cream hover:bg-beige border border-beige rounded-2xl p-6 cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg relative" data-theme="vacina" data-event="click:selectTheme">
+                    <div class="absolute top-3 right-3 text-soft-green opacity-0 completed-check">
+                        <i class="fas fa-check-circle text-lg"></i>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-syringe text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 text-center mb-2">Revolta da Vacina</h3>
+                    <p class="text-sm text-gray-600 text-center">1904</p>
+                    <div class="stars mt-3 text-center" data-stars="0">
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                    </div>
+                </div>
+
+                <!-- Theme Card: Ciclo do Ouro -->
+                <div class="theme-card bg-cream hover:bg-beige border border-beige rounded-2xl p-6 cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg relative" data-theme="ouro" data-event="click:selectTheme">
+                    <div class="absolute top-3 right-3 text-soft-green opacity-0 completed-check">
+                        <i class="fas fa-check-circle text-lg"></i>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-amber-600 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-coins text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 text-center mb-2">Ciclo do Ouro</h3>
+                    <p class="text-sm text-gray-600 text-center">Séc. XVIII</p>
+                    <div class="stars mt-3 text-center" data-stars="0">
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                    </div>
+                </div>
+
+                <!-- Theme Card: Brasil Colônia / Escravidão -->
+                <div class="theme-card bg-cream hover:bg-beige border border-beige rounded-2xl p-6 cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg relative" data-theme="colonia" data-event="click:selectTheme">
+                    <div class="absolute top-3 right-3 text-soft-green opacity-0 completed-check">
+                        <i class="fas fa-check-circle text-lg"></i>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-amber-700 to-yellow-800 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-ship text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 text-center mb-2">Brasil Colônia</h3>
+                    <p class="text-sm text-gray-600 text-center">1500-1822</p>
+                    <div class="stars mt-3 text-center" data-stars="0">
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                        <i class="far fa-star text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+
+            <!-- Back to Home -->
+            <div class="text-center">
+                <button id="backToHomeBtn" data-event="click:backToHome" class="text-gray-600 hover:text-warm-gold transition-colors duration-200 font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Voltar ao Início
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ThemesPage -->
+
+    <!-- @COMPONENT: GamePage [selectedTheme, gameCards, timer, stars] -->
+    <div id="gamePage" class="min-h-screen p-6 hidden">
+        <div class="max-w-4xl mx-auto">
+            <!-- Game Header -->
+            <div class="flex justify-between items-center mb-6">
+                <button id="backToThemesBtn" data-event="click:backToThemes" class="text-gray-600 hover:text-warm-gold transition-colors duration-200 font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Voltar aos Temas
+                </button>
+                
+                <div class="text-center">
+                    <h2 id="gameThemeTitle" class="text-2xl font-bold text-gray-800" data-bind="selectedTheme.title">Inconfidência Mineira</h2>
+                    <p class="text-gray-600" data-bind="selectedTheme.period">1789</p>
+                </div>
+
+                <div class="text-right">
+                    <div class="text-sm text-gray-600">Tempo</div>
+                    <div id="timer" class="text-2xl font-bold text-warm-gold" data-bind="game.timer">00:00</div>
+                </div>
+            </div>
+
+            <!-- Game Stats -->
+            <div class="flex justify-center items-center gap-8 mb-8">
+                <div class="text-center">
+                    <div class="text-sm text-gray-600">Pares Encontrados</div>
+                    <div id="pairsFound" class="text-xl font-bold text-soft-green" data-bind="game.pairsFound">0</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-sm text-gray-600">Tentativas</div>
+                    <div id="attempts" class="text-xl font-bold text-gray-800" data-bind="game.attempts">0</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-sm text-gray-600">Meta</div>
+                    <div class="flex gap-1">
+                        <i class="fas fa-star text-warm-gold"></i>
+                        <i class="fas fa-star text-warm-gold"></i>
+                        <i class="fas fa-star text-warm-gold"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory Game Board -->
+            <div class="grid grid-cols-4 gap-4 mb-8" id="gameBoard">
+                <!-- @MAP: gameCards.map(card => ( -->
+                <!-- Memory Card 1 -->
+                <div class="memory-card aspect-square cursor-pointer" data-card-id="1" data-pair="tiradentes" data-event="click:flipCard">
+                    <div class="card-inner relative w-full h-full transform-gpu transition-transform duration-500 preserve-3d">
+                        <!-- Card Back -->
+                        <div class="card-face absolute inset-0 w-full h-full bg-gradient-to-br from-warm-gold to-yellow-600 rounded-xl shadow-lg backface-hidden flex items-center justify-center">
+                            <i class="fas fa-landmark text-white text-3xl"></i>
+                        </div>
+                        <!-- Card Front -->
+                        <!-- Tiradentes portrait -->
+                        <div class="card-face absolute inset-0 w-full h-full bg-white rounded-xl shadow-lg backface-hidden transform rotateY-180 p-2">
+                            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Tiradentes" class="w-full h-full object-cover rounded-lg" data-mock-image="true">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory Card 2 -->
+                <div class="memory-card aspect-square cursor-pointer" data-card-id="2" data-pair="vila-rica" data-event="click:flipCard">
+                    <div class="card-inner relative w-full h-full transform-gpu transition-transform duration-500 preserve-3d">
+                        <div class="card-face absolute inset-0 w-full h-full bg-gradient-to-br from-warm-gold to-yellow-600 rounded-xl shadow-lg backface-hidden flex items-center justify-center">
+                            <i class="fas fa-landmark text-white text-3xl"></i>
+                        </div>
+                        <!-- Vila Rica colonial architecture -->
+                        <div class="card-face absolute inset-0 w-full h-full bg-white rounded-xl shadow-lg backface-hidden transform rotateY-180 p-2">
+                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Vila Rica" class="w-full h-full object-cover rounded-lg" data-mock-image="true">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory Card 3 -->
+                <div class="memory-card aspect-square cursor-pointer" data-card-id="3" data-pair="tiradentes" data-event="click:flipCard">
+                    <div class="card-inner relative w-full h-full transform-gpu transition-transform duration-500 preserve-3d">
+                        <div class="card-face absolute inset-0 w-full h-full bg-gradient-to-br from-warm-gold to-yellow-600 rounded-xl shadow-lg backface-hidden flex items-center justify-center">
+                            <i class="fas fa-landmark text-white text-3xl"></i>
+                        </div>
+                        <!-- Tiradentes statue/memorial -->
+                        <div class="card-face absolute inset-0 w-full h-full bg-white rounded-xl shadow-lg backface-hidden transform rotateY-180 p-2">
+                            <img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Monumento Tiradentes" class="w-full h-full object-cover rounded-lg" data-mock-image="true">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory Card 4 -->
+                <div class="memory-card aspect-square cursor-pointer" data-card-id="4" data-pair="ouro-preto" data-event="click:flipCard">
+                    <div class="card-inner relative w-full h-full transform-gpu transition-transform duration-500 preserve-3d">
+                        <div class="card-face absolute inset-0 w-full h-full bg-gradient-to-br from-warm-gold to-yellow-600 rounded-xl shadow-lg backface-hidden flex items-center justify-center">
+                            <i class="fas fa-landmark text-white text-3xl"></i>
+                        </div>
+                        <!-- Ouro Preto colonial church -->
+                        <div class="card-face absolute inset-0 w-full h-full bg-white rounded-xl shadow-lg backface-hidden transform rotateY-180 p-2">
+                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Igreja Ouro Preto" class="w-full h-full object-cover rounded-lg" data-mock-image="true">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory Card 5 -->
+                <div class="memory-card aspect-square cursor-pointer" data-card-id="5" data-pair="minas-gerais" data-event="click:flipCard">
+                    <div class="card-inner relative w-full h-full transform-gpu transition-transform duration-500 preserve-3d">
+                        <div class="card-face absolute inset-0 w-full h-full bg-gradient-to-br from-warm-gold to-yellow-600 rounded-xl shadow-lg backface-hidden flex items-center justify-center">
+                            <i class="fas fa-landmark text-white text-3xl"></i>
+                        </div>
+                        <!-- Minas Gerais landscape -->
+                        <div class="card-face absolute inset-0 w-full h-full bg-white rounded-xl shadow-lg backface-hidden transform rotateY-180 p-2">
+                            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Minas Gerais" class="w-full h-full object-cover rounded-lg" data-mock-image="true">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory Card 6 -->
+                <div class="memory-card aspect-square cursor-pointer" data-card-id="6" data-pair="vila-rica" data-event="click:flipCard">
+                    <div class="card-inner relative w-full h-full transform-gpu transition-transform duration-500 preserve-3d">
+                        <div class="card-face absolute inset-0 w-full h-full bg-gradient-to-br from-warm-gold to-yellow-600 rounded-xl shadow-lg backface-hidden flex items-center justify-center">
+                            <i class="fas fa-landmark text-white text-3xl"></i>
+                        </div>
+                        <!-- Vila Rica street scene -->
+                        <div class="card-face absolute inset-0 w-full h-full bg-white rounded-xl shadow-lg backface-hidden transform rotateY-180 p-2">
+                            <img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Ruas de Vila Rica" class="w-full h-full object-cover rounded-lg" data-mock-image="true">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory Card 7 -->
+                <div class="memory-card aspect-square cursor-pointer" data-card-id="7" data-pair="ouro-preto" data-event="click:flipCard">
+                    <div class="card-inner relative w-full h-full transform-gpu transition-transform duration-500 preserve-3d">
+                        <div class="card-face absolute inset-0 w-full h-full bg-gradient-to-br from-warm-gold to-yellow-600 rounded-xl shadow-lg backface-hidden flex items-center justify-center">
+                            <i class="fas fa-landmark text-white text-3xl"></i>
+                        </div>
+                        <!-- Ouro Preto architecture detail -->
+                        <div class="card-face absolute inset-0 w-full h-full bg-white rounded-xl shadow-lg backface-hidden transform rotateY-180 p-2">
+                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Arquitetura Ouro Preto" class="w-full h-full object-cover rounded-lg" data-mock-image="true">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory Card 8 -->
+                <div class="memory-card aspect-square cursor-pointer" data-card-id="8" data-pair="minas-gerais" data-event="click:flipCard">
+                    <div class="card-inner relative w-full h-full transform-gpu transition-transform duration-500 preserve-3d">
+                        <div class="card-face absolute inset-0 w-full h-full bg-gradient-to-br from-warm-gold to-yellow-600 rounded-xl shadow-lg backface-hidden flex items-center justify-center">
+                            <i class="fas fa-landmark text-white text-3xl"></i>
+                        </div>
+                        <!-- Minas Gerais mountains -->
+                        <div class="card-face absolute inset-0 w-full h-full bg-white rounded-xl shadow-lg backface-hidden transform rotateY-180 p-2">
+                            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Montanhas de Minas" class="w-full h-full object-cover rounded-lg" data-mock-image="true">
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: GamePage -->
+
+    <!-- @COMPONENT: CompletionModal [earnedStars, completionTime] -->
+    <div id="completionModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-6 z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full text-center shadow-2xl animate-slide-up">
+            <div class="w-20 h-20 bg-gradient-to-br from-warm-gold to-yellow-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                <i class="fas fa-trophy text-white text-3xl"></i>
+            </div>
+            
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Parabéns!</h2>
+            <p class="text-gray-600 mb-6">Você completou o tema com sucesso!</p>
+            
+            <div class="mb-6">
+                <div class="text-sm text-gray-600 mb-2">Tempo Final</div>
+                <div id="finalTime" class="text-2xl font-bold text-warm-gold" data-bind="completion.time">01:23</div>
+            </div>
+            
+            <div class="mb-8">
+                <div class="text-sm text-gray-600 mb-3">Sua Avaliação</div>
+                <div id="earnedStars" class="flex justify-center gap-2 text-3xl" data-bind="completion.stars">
+                    <i class="fas fa-star text-warm-gold animate-pulse-gentle"></i>
+                    <i class="fas fa-star text-warm-gold animate-pulse-gentle" style="animation-delay: 0.2s"></i>
+                    <i class="far fa-star text-gray-300"></i>
+                </div>
+                <div class="text-xs text-gray-500 mt-2">
+                    <span id="starMessage" data-bind="completion.message">Muito bom! Continue assim!</span>
+                </div>
+            </div>
+            
+            <button id="continueBtn" data-event="click:returnToThemes" class="w-full bg-warm-gold hover:bg-yellow-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-md hover:shadow-lg">
+                <i class="fas fa-arrow-right mr-2"></i>
+                Continuar Explorando
+            </button>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: CompletionModal -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // @STATE: currentPage:string = 'home'
+            // @STATE: playerName:string = ''
+            // @STATE: selectedLanguage:string = 'pt'
+            // @STATE: completedThemes:array = []
+            // @STATE: gameState:object = { timer: 0, pairs: [], flippedCards: [] }
+            
+            let currentPage = 'home';
+            let playerName = '';
+            let selectedLanguage = 'pt';
+            let gameTimer = 0;
+            let timerInterval = null;
+            let flippedCards = [];
+            let matchedPairs = 0;
+            let attempts = 0;
+
+            // Page Navigation
+            function showPage(pageId) {
+                document.querySelectorAll('[id$="Page"]').forEach(page => {
+                    page.classList.add('hidden');
+                });
+                document.getElementById(pageId).classList.remove('hidden');
+                currentPage = pageId.replace('Page', '');
+            }
+
+            // Player name input handling
+            const playerNameInput = document.getElementById('playerName');
+            const startGameBtn = document.getElementById('startGameBtn');
+            
+            playerNameInput.addEventListener('input', function() {
+                const name = this.value.trim();
+                startGameBtn.disabled = name.length < 2;
+                if (name.length >= 2) {
+                    startGameBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else {
+                    startGameBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            });
+
+            startGameBtn.addEventListener('click', function() {
+                if (!this.disabled) {
+                    playerName = playerNameInput.value.trim();
+                    localStorage.setItem('playerName', playerName);
+                    document.getElementById('playerNameDisplay').textContent = playerName;
+                    showPage('themesPage');
+                }
+            });
+
+            // Language selector
+            document.getElementById('languageSelector').addEventListener('change', function() {
+                selectedLanguage = this.value;
+                localStorage.setItem('selectedLanguage', selectedLanguage);
+                // TODO: Implement language switching logic
+            });
+
+            // Theme selection
+            document.querySelectorAll('.theme-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const theme = this.dataset.theme;
+                    startGame(theme);
+                });
+            });
+
+            // Game functionality
+            function startGame(theme) {
+                showPage('gamePage');
+                resetGame();
+                startTimer();
+                // TODO: Load theme-specific cards and shuffle them
+            }
+
+            function resetGame() {
+                flippedCards = [];
+                matchedPairs = 0;
+                attempts = 0;
+                gameTimer = 0;
+                document.getElementById('pairsFound').textContent = '0';
+                document.getElementById('attempts').textContent = '0';
+                
+                // Reset all cards
+                document.querySelectorAll('.memory-card').forEach(card => {
+                    card.classList.remove('flipped', 'matched');
+                });
+            }
+
+            function startTimer() {
+                timerInterval = setInterval(() => {
+                    gameTimer++;
+                    const minutes = Math.floor(gameTimer / 60);
+                    const seconds = gameTimer % 60;
+                    document.getElementById('timer').textContent = 
+                        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }, 1000);
+            }
+
+            function stopTimer() {
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+            }
+
+            // Memory card game logic
+            document.querySelectorAll('.memory-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    if (this.classList.contains('flipped') || this.classList.contains('matched') || flippedCards.length >= 2) {
+                        return;
+                    }
+
+                    this.classList.add('flipped');
+                    flippedCards.push(this);
+
+                    if (flippedCards.length === 2) {
+                        attempts++;
+                        document.getElementById('attempts').textContent = attempts;
+                        
+                        setTimeout(() => {
+                            checkMatch();
+                        }, 1000);
+                    }
+                });
+            });
+
+            function checkMatch() {
+                const [card1, card2] = flippedCards;
+                const pair1 = card1.dataset.pair;
+                const pair2 = card2.dataset.pair;
+
+                if (pair1 === pair2) {
+                    // Match found
+                    card1.classList.add('matched');
+                    card2.classList.add('matched');
+                    matchedPairs++;
+                    document.getElementById('pairsFound').textContent = matchedPairs;
+
+                    // Check if game is complete
+                    if (matchedPairs >= 4) { // Assuming 4 pairs total
+                        setTimeout(() => {
+                            completeGame();
+                        }, 500);
+                    }
+                } else {
+                    // No match
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                }
+
+                flippedCards = [];
+            }
+
+            function completeGame() {
+                stopTimer();
+                
+                // Calculate stars based on time
+                let stars = 1;
+                let message = 'Bom trabalho!';
+                
+                if (gameTimer < 60) {
+                    stars = 3;
+                    message = 'Excelente! Você é um expert!';
+                } else if (gameTimer < 120) {
+                    stars = 2;
+                    message = 'Muito bom! Continue assim!';
+                }
+
+                // Update completion modal
+                const minutes = Math.floor(gameTimer / 60);
+                const seconds = gameTimer % 60;
+                document.getElementById('finalTime').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                const starsContainer = document.getElementById('earnedStars');
+                starsContainer.innerHTML = '';
+                for (let i = 1; i <= 3; i++) {
+                    const star = document.createElement('i');
+                    star.className = i <= stars ? 'fas fa-star text-warm-gold animate-pulse-gentle' : 'far fa-star text-gray-300';
+                    star.style.animationDelay = `${(i-1) * 0.2}s`;
+                    starsContainer.appendChild(star);
+                }
+                
+                document.getElementById('starMessage').textContent = message;
+                document.getElementById('completionModal').classList.remove('hidden');
+
+                // TODO: Save progress to localStorage
+            }
+
+            // Navigation buttons
+            document.getElementById('backToHomeBtn').addEventListener('click', () => {
+                showPage('homePage');
+            });
+
+            document.getElementById('backToThemesBtn').addEventListener('click', () => {
+                stopTimer();
+                showPage('themesPage');
+            });
+
+            document.getElementById('continueBtn').addEventListener('click', () => {
+                document.getElementById('completionModal').classList.add('hidden');
+                showPage('themesPage');
+                // TODO: Update theme completion status
+            });
+
+            // Initialize completed themes visual state
+            function updateCompletedThemes() {
+                document.querySelectorAll('.theme-card.completed .completed-check').forEach(check => {
+                    check.style.opacity = '1';
+                });
+            }
+
+            // Load saved data on page load
+            window.addEventListener('load', () => {
+                const savedName = localStorage.getItem('playerName');
+                const savedLanguage = localStorage.getItem('selectedLanguage');
+                
+                if (savedName) {
+                    playerNameInput.value = savedName;
+                    playerName = savedName;
+                    startGameBtn.disabled = false;
+                    startGameBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+                
+                if (savedLanguage) {
+                    document.getElementById('languageSelector').value = savedLanguage;
+                    selectedLanguage = savedLanguage;
+                }
+
+                updateCompletedThemes();
+            });
+
+            // CSS for card flip animation
+            const style = document.createElement('style');
+            style.textContent = `
+                .preserve-3d { transform-style: preserve-3d; }
+                .backface-hidden { backface-visibility: hidden; }
+                .rotateY-180 { transform: rotateY(180deg); }
+                .memory-card.flipped .card-inner { transform: rotateY(180deg); }
+                .memory-card.matched { opacity: 0.7; pointer-events: none; }
+                .memory-card.matched .card-inner { transform: rotateY(180deg); }
+            `;
+            document.head.appendChild(style);
+
+        })();
+    </script>
+</body>
+</html>
